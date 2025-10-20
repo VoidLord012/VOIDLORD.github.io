@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETEC - Guia de Carreiras para Alunos</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="main-header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <img src="c:\TCC separado\img\cps-logo-identidade-fotor-bg-remover-20250417163452.png" alt="Logo ETEC">
+                <h1>ETEC Prof. José Ignácio Azevedo Filho</h1>
+            </a>
+<nav id="main-nav">
+    <ul>
+        <li><a href="index.html" class="nav-link active">Início</a></li>
+        <li><a href="cursos.html" class="nav-link">Cursos & Carreiras</a></li>
+        <li><a href="faculdades.html" class="nav-link">Faculdades</a></li>
+        <li><a href="depoimento.html" class="nav-link">Ex-Alunos</a></li>
+        <li><a href="contato.html" class="nav-link">Contato</a></li>
+    </ul>
+</nav>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content fade-in">
+            <h2>Seu Futuro Começa na ETEC Ituverava!</h2>
+            <p>Terminando o Ensino Médio Integrado? Descubra caminhos promissores para sua carreira e estudos superiores com a base sólida da ETEC.</p>
+            <a href="cursos.html" class="btn">Explore Nossos Cursos</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-column">
+                <h3>Sobre a ETEC</h3>
+                <p>A ETEC Prof. José Ignácio Azevedo Filho oferece ensino técnico de qualidade, preparando alunos para os desafios do mercado de trabalho e o ingresso no ensino superior.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Links Úteis</h3>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Início</a></li>
+                    <li><a href="cursos.html"><i class="fas fa-graduation-cap"></i> Cursos</a></li>
+                    <li><a href="cursos.html#carreiras"><i class="fas fa-briefcase"></i> Carreiras</a></li>
+                    <li><a href="contato.html#depoimentos"><i class="fas fa-users"></i> Depoimentos</a></li>
+                    <li><a href="contato.html"><i class="fas fa-envelope"></i> Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contato</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Rua João Pereira, 200 - Centro, Ituverava - SP</p>
+                <p><i class="fas fa-phone"></i> (16) 3839-XXXX</p>
+                <p><i class="fas fa-envelope"></i> contato@etecituverava.com.br</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <div class="container">
+                &copy; 2025 ETEC Prof. José Ignácio Azevedo Filho. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript para o menu hambúrguer
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menu-toggle');
+            const mainNav = document.getElementById('main-nav');
+
+            if (menuToggle && mainNav) {
+                menuToggle.addEventListener('click', () => {
+                    mainNav.classList.toggle('open');
+                    const icon = menuToggle.querySelector('i');
+                    if (mainNav.classList.contains('open')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times'); // Ícone de 'X' quando aberto
+                    } else {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                });
+
+                // Fechar menu ao clicar em um link (para mobile)
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        if (window.innerWidth <= 768) { // Apenas em telas menores
+                            mainNav.classList.remove('open');
+                            const icon = menuToggle.querySelector('i');
+                            icon.classList.remove('fa-times');
+                            icon.classList.add('fa-bars');
+                        }
+                    });
+                });
+            }
+
+            // JavaScript para animação fade-in ao rolar
+            const fadeInElements = document.querySelectorAll('.fade-in');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Deixa de observar depois de visível
+                    }
+                });
+            }, {
+                threshold: 0.1 // O elemento estará 10% visível
+            });
+
+            fadeInElements.forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
